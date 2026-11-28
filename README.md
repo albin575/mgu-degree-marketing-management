@@ -1,23 +1,20 @@
-# Marketing Management Study Companion (`MG1DSCBST100`)
+# padippu. — Marketing Management Study Website (English & Malayalam)
 
-A responsive study companion for **Marketing Management (`MG1DSCBST100`)** built with React, TypeScript, and Vite.
-
-> **Disclaimer:** Student learning resource; not an official university website.
+A bilingual (English & Malayalam) Marketing Management study platform built using the `padippu.` template with React, TypeScript, and Vite.
 
 ## Features
 
-- **Study Dashboard**: Course overview, continue-studying card, module progress, local study streak, saved bookmarks, and recent activity.
-- **Study Modules (1–5)**: 18 searchable topics extracted from supplementary MBA study notes, plus *Exam Syllabus Bridge* notes, comparison tables, key takeaways, and inline SVG diagrams.
-- **Past Question Papers**: All 49 canonical questions from `QP Code: 24900052` (MGU-UGP Honours Regular Examination, November 2024) across **Series A** and **Series B**, preserving original English wording and series-specific option order.
-- **Mock Exam**: Configurable timed/untimed practice using authentic past-paper questions or combined notes practice, with topic-wise breakdown and missed-question retry.
-- **Flashcards & Glossary**: 35 active-recall flashcards and 50 alphabetical glossary terms linked to study topics.
-- **Global Search & Bilingual Toggle**: Instant search (`Ctrl/Cmd + K` or `/`), unofficial Malayalam UI/explanation toggle (`EN | മലയാളം`), and local browser persistence (`localStorage`).
+- **Bilingual Switch (`EN` | `അ മലയാളം`)**: Switch the entire interface, module cards, detailed notes, examples, practice questions, flashcards, quizzes, and syllabus between English and Malayalam anytime.
+- **Course Overview & Study Rail**: Welcome hero, syllabus stats strip, pastel module cards (Modules 1–4 + Teacher-specific Module 5), Daily Aha card, and quick study links.
+- **Structured Note Reader (`/modules/:id`)**: Sticky module table of contents, numbered breakdown sections, real-life examples, practice prompts with answer structure guidance, and Print / Save PDF support.
+- **Quick Revision (`/revision`)**: 22 interactive active-recall flashcards across Modules 1–4.
+- **Practice Quiz (`/quiz`)**: 12 module-filtered MCQs with instant English/Malayalam explanations and topic links.
+- **Syllabus & References (`/syllabus`)**: Expandable module-by-module unit index and source image links.
+- **Live Bilingual Search**: Search across English and Malayalam topic titles and summaries from the top bar.
 
-## Source Attribution
+## Admin
 
-- **Supplementary Study Notes**: MG University MBA First Semester Marketing Management notes (labeled strictly as supplementary material, not the official BCom syllabus).
-- **Question Paper Source**: `QP Code 24900052` — MG University First Semester MGU-UGP (Honours) Regular Examination November 2024 (`MG1DSCBST100`).
-- Neither source PDF is stored, embedded, or hosted in this repository.
+- Instagram: [@albin___baby___](https://www.instagram.com/albin___baby___/)
 
 ## Running Locally
 

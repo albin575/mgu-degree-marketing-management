@@ -1,45 +1,47 @@
 import React from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
-import { StudyProvider } from "./context/StudyContext";
-import { Layout } from "./components/Layout";
-import { DashboardPage } from "./pages/DashboardPage";
-import { ModulesPage } from "./pages/ModulesPage";
-import { PastPapersPage } from "./pages/PastPapersPage";
-import { MockExamPage } from "./pages/MockExamPage";
-import { FlashcardsPage } from "./pages/FlashcardsPage";
-import { GlossaryPage } from "./pages/GlossaryPage";
-import { SourcesPage } from "./pages/SourcesPage";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
+import { StudyShell } from "./components/StudyShell";
+import { OverviewPage } from "./pages/OverviewPage";
+import { ModulesListPage } from "./pages/ModulesListPage";
+import { ModuleReaderPage } from "./pages/ModuleReaderPage";
+import { RevisionPage } from "./pages/RevisionPage";
+import { QuizPage } from "./pages/QuizPage";
+import { SyllabusPage } from "./pages/SyllabusPage";
 
-const NotFoundPage: React.FC = () => (
-  <div className="card empty-state">
-    <h1>Page not found</h1>
-    <p>That study route does not exist.</p>
-    <Link to="/" className="btn primary">
-      Return to Study Dashboard
-    </Link>
-  </div>
-);
+const NotFoundPage: React.FC = () => {
+  const { pick } = useLanguage();
+  return (
+    <div className="teacher-empty page-enter">
+      <p className="eyebrow">404</p>
+      <h1>{pick("Page not found", "പേജ് കണ്ടെത്തിയില്ല")}</h1>
+      <p className="teacher-desc">
+        {pick("That study route does not exist.", "ഈ പഠന പേജ് നിലവിലില്ല.")}
+      </p>
+      <Link to="/" className="primary-link" style={{ marginTop: "24px" }}>
+        {pick("Return to overview", "ആമുഖത്തിലേക്ക് മടങ്ങുക")}
+      </Link>
+    </div>
+  );
+};
 
 export const App: React.FC = () => {
   return (
-    <StudyProvider>
+    <LanguageProvider>
       <BrowserRouter>
-        <Layout>
+        <StudyShell>
           <Routes>
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/modules" element={<ModulesPage />} />
-            <Route path="/modules/:moduleId" element={<ModulesPage />} />
-            <Route path="/modules/:moduleId/:topicSlug" element={<ModulesPage />} />
-            <Route path="/past-papers" element={<PastPapersPage />} />
-            <Route path="/mock-exam" element={<MockExamPage />} />
-            <Route path="/flashcards" element={<FlashcardsPage />} />
-            <Route path="/glossary" element={<GlossaryPage />} />
-            <Route path="/sources" element={<SourcesPage />} />
+            <Route path="/" element={<OverviewPage />} />
+            <Route path="/modules" element={<ModulesListPage />} />
+            <Route path="/modules/:id" element={<ModuleReaderPage />} />
+            <Route path="/revision" element={<RevisionPage />} />
+            <Route path="/quiz" element={<QuizPage />} />
+            <Route path="/syllabus" element={<SyllabusPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-        </Layout>
+        </StudyShell>
       </BrowserRouter>
-    </StudyProvider>
+    </LanguageProvider>
   );
 };
 
