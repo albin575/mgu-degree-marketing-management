@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Logs & local editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Never commit source PDFs
+*.pdf
